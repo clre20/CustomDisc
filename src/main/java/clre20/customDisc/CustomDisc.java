@@ -102,7 +102,7 @@ public final class CustomDisc extends JavaPlugin {
             getLogger().info(messages.console("datapack-changed", "path", datapack.folder().getPath()));
         }
         if (getServer().getPluginManager().isPluginEnabled("HttpHub") && clre20.httpHub.api.HttpHubAPI.isAvailable()) {
-            clre20.httpHub.api.HttpHubAPI.registerUpdateCheck(this, "clre20/CustomDisc", getPluginMeta().getVersion(), "customdisc.version", null);
+            if (config().updateCheckOnStartup()) clre20.httpHub.api.HttpHubAPI.registerUpdateCheck(this, clre20.customDisc.update.UpdateChecker.REPO, getPluginMeta().getVersion(), "customdisc.version", null);
         } else {
             updateNotifier.checkOnStartup();
         }
