@@ -1,6 +1,6 @@
 # CustomDisc
 
-CustomDisc（簡稱 C-Disc）是一款專為 Paper（Minecraft 1.21.x、26.x）伺服器設計的自訂唱片與號角插件。外觀沿用原版唱片與山羊角，音樂換成你自己的 .ogg 音檔，原版的音樂完全不受影響。全程使用箱子介面建立與編輯，插件會自動產生資源包並由內建的 HTTP 伺服器發送給玩家，也支援透過 Geyser 讓基岩版玩家聽到自訂音樂。
+CustomDisc（簡稱 C-Disc）是一款專為 Paper（Minecraft 1.21.x、26.x）伺服器設計的自訂唱片與號角插件。外觀沿用原版唱片與山羊角，音樂換成你自己的 .ogg 音檔，原版的音樂完全不受影響。全程使用箱子介面建立與編輯，插件會自動產生資源包並發送給玩家（可交給 [MCPackHub](https://github.com/clre20/MCPackHub) 合併、經 [HttpHub](https://github.com/clre20/HttpHub) 或內建 HTTP 伺服器提供下載），也支援透過 Geyser 讓基岩版玩家聽到自訂音樂。
 
 ## 功能特性
 
@@ -18,8 +18,8 @@ CustomDisc（簡稱 C-Disc）是一款專為 Paper（Minecraft 1.21.x、26.x）�
   * 插件播放的唱片會補播：玩家斷線重進、資源包重新載入完成或走進範圍時，會自動聽到正在播放的唱片（從頭開始）。
   * 比較器訊號強度預設沿用外觀唱片的原版數值，也可以自訂 0–15。
 * **獨立資源包**：
-  * 插件自行打包資源包並用內建 HTTP 伺服器發送，與 `server.properties` 的資源包分開，兩者同時套用。
-  * 可設定強制下載，拒絕下載即踢出伺服器；內容沒變時玩家不需重新下載。
+  * 插件自行打包資源包，與 `server.properties` 的資源包分開，兩者同時套用。
+  * 可設定強制下載，拒絕下載即踢出伺服器（交給 MCPackHub 時改依 `server.properties` 的 `require-resource-pack`）；內容沒變時玩家不需重新下載。
   * 新增音樂後分批推送給線上玩家，下載失敗會自動重試；資源包接近 Java 版約 250 MB 的上限時，後台會提醒。
   * 有安裝 [HttpHub](https://github.com/clre20/HttpHub) 時，改由 HttpHub 提供下載，和其他插件共用同一個端口，CustomDisc 不再另外開端口。
   * 有安裝 [MCPackHub](https://github.com/clre20/MCPackHub) 時，Java 版與基岩版資源包都交給它和其他插件的材質包合併成一份再發送（`resource-pack.use-mcpackhub`）。
@@ -58,6 +58,8 @@ CustomDisc（簡稱 C-Disc）是一款專為 Paper（Minecraft 1.21.x、26.x）�
 
 > 指令別名：`/c-disc`、`/cd` 等同 `/cdisc`；`/cd del` 等同 `/cd delete`。
 >
+> `customdisc.*`（預設 OP）包含以上全部權限，但不含 `customdisc.horn.bypasscooldown`。
+>
 > 名稱只能使用 `a-z`、`0-9`、`_`，顯示名稱可以在介面裡另外設定中文。
 
 ## 使用範例
@@ -84,8 +86,10 @@ cd give disc my_song Steve 5
 ## 安裝與設定
 
 1. 把 jar 放進 `plugins/`，啟動一次伺服器。
-2. **建議同時安裝 [HttpHub](https://github.com/clre20/HttpHub)**：資源包改由 HttpHub 的端口（預設 `52010`）提供，只需要在防火牆開放這一個端口，下面的 `host`／`port`／`public-url` 就不會使用。
-   沒有安裝 HttpHub 時：在防火牆開放 `resource-pack.port`（預設 `52012`，TCP）。`resource-pack.public-url` 預設為 `auto`，會自動使用玩家連線時輸入的位址，通常不用改；若玩家要從其他網域下載（例如經過反向代理），再填完整網址。
+2. **建議同時安裝 [MCPackHub](https://github.com/clre20/MCPackHub) 或 [HttpHub](https://github.com/clre20/HttpHub)**：
+   * 有 MCPackHub：資源包和其他插件的材質包合併成一份，由 MCPackHub 發送。
+   * 只有 HttpHub：資源包改由 HttpHub 的端口（預設 `52010`）提供，只需要在防火牆開放這一個端口，下面的 `host`／`port`／`public-url` 就不會使用。
+   * 兩個都沒有：在防火牆開放 `resource-pack.port`（預設 `52012`，TCP）。`resource-pack.public-url` 預設為 `auto`，會自動使用玩家連線時輸入的位址，通常不用改；若玩家要從其他網域下載（例如經過反向代理），再填完整網址。
    * 這個端口是 TCP，不能和其他插件自己開的 HTTP 伺服器用同一個號碼（例如 PMonitor 用的 `52011`）。
 3. 自動產生的資料包位於 `<存檔>/datapacks/customdisc`，請勿停用或刪除。
 
@@ -104,10 +108,11 @@ cd give disc my_song Steve 5
 | `chat-input.timeout` / `cancel-word` | 聊天室輸入的等待秒數與取消字 |
 | `defaults.*` | 新建唱片／號角的預設音量、範圍、冷卻 |
 
+---
 
 # CustomDisc
 
-CustomDisc (C-Disc) is a custom music disc and goat horn plugin designed for Paper (Minecraft 1.21.x and 26.x) servers. Custom items reuse the look of vanilla music discs and goat horns but play your own .ogg files, while vanilla music stays completely untouched. Everything is created and edited through chest GUIs, the plugin builds the resource pack automatically and serves it from a built-in HTTP server, and Bedrock players can hear the custom music too through Geyser.
+CustomDisc (C-Disc) is a custom music disc and goat horn plugin designed for Paper (Minecraft 1.21.x and 26.x) servers. Custom items reuse the look of vanilla music discs and goat horns but play your own .ogg files, while vanilla music stays completely untouched. Everything is created and edited through chest GUIs, the plugin builds the resource pack and sends it automatically (merged by [MCPackHub](https://github.com/clre20/MCPackHub), served by [HttpHub](https://github.com/clre20/HttpHub) or by a built-in HTTP server), and Bedrock players can hear the custom music too through Geyser.
 
 ## Features
 
@@ -125,8 +130,8 @@ CustomDisc (C-Disc) is a custom music disc and goat horn plugin designed for Pap
   * Plugin-played discs catch up: players who rejoin, finish reloading the resource pack, or walk into range automatically hear the disc that is playing (from the start).
   * The comparator signal defaults to the vanilla value of the chosen disc look and can be set from 0 to 15.
 * **Separate Resource Pack**:
-  * The plugin builds its own resource pack and serves it from a built-in HTTP server, separate from the pack in `server.properties`; both are applied together.
-  * Optionally required (players who decline are kicked); players don't re-download when the content hasn't changed.
+  * The plugin builds its own resource pack, separate from the pack in `server.properties`; both are applied together.
+  * Optionally required (players who decline are kicked; with MCPackHub, `require-resource-pack` in `server.properties` decides); players don't re-download when the content hasn't changed.
   * After adding music, the pack is pushed to online players in batches and failed downloads are retried automatically; the console warns when the pack nears the Java client limit of about 250 MB.
   * When [HttpHub](https://github.com/clre20/HttpHub) is installed, the pack is served through HttpHub and shares its single port with other plugins; CustomDisc opens no port of its own.
   * When [MCPackHub](https://github.com/clre20/MCPackHub) is installed, the Java and Bedrock packs are merged with other plugins' packs and sent as one (`resource-pack.use-mcpackhub`).
@@ -165,6 +170,8 @@ The primary command for this plugin is `/cdisc`.
 
 > Command Aliases: `/c-disc` and `/cd` are aliases for `/cdisc`; `/cd del` is an alias for `/cd delete`.
 >
+> `customdisc.*` (OP by default) grants all of the above except `customdisc.horn.bypasscooldown`.
+>
 > Names may only contain `a-z`, `0-9` and `_`; the display name can be set separately in the GUI.
 
 ## Usage Examples
@@ -191,8 +198,10 @@ cd give disc my_song Steve 5
 ## Installation & Configuration
 
 1. Put the jar in `plugins/` and start the server once.
-2. **Installing [HttpHub](https://github.com/clre20/HttpHub) is recommended**: the pack is then served on HttpHub's port (default `52010`), the only port you need to open, and the `host` / `port` / `public-url` options below are not used.
-   Without HttpHub: open `resource-pack.port` (default `52012`, TCP) in your firewall. `resource-pack.public-url` defaults to `auto`, which uses the address the player connected with, so it usually needs no change; set a full URL only if players should download from another domain (e.g. behind a reverse proxy).
+2. **Installing [MCPackHub](https://github.com/clre20/MCPackHub) or [HttpHub](https://github.com/clre20/HttpHub) is recommended**:
+   * With MCPackHub: the pack is merged with other plugins' packs and sent by MCPackHub.
+   * With HttpHub only: the pack is served on HttpHub's port (default `52010`), the only port you need to open, and the `host` / `port` / `public-url` options below are not used.
+   * With neither: open `resource-pack.port` (default `52012`, TCP) in your firewall. `resource-pack.public-url` defaults to `auto`, which uses the address the player connected with, so it usually needs no change; set a full URL only if players should download from another domain (e.g. behind a reverse proxy).
    * This is a TCP port and cannot be the same number as another plugin's own HTTP server (e.g. PMonitor's `52011`).
 3. The generated data pack lives in `<world>/datapacks/customdisc`; do not disable or delete it.
 
