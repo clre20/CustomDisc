@@ -7,7 +7,7 @@ website: '${project.url}'
 main: clre20.customDisc.CustomDisc
 api-version: '1.21'
 load: POSTWORLD
-softdepend: [ Geyser-Spigot, floodgate, HttpHub ]
+softdepend: [ Geyser-Spigot, floodgate, HttpHub, MCPackHub ]
 
 authors: [ Clre20 ]
 

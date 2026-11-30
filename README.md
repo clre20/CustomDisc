@@ -22,6 +22,7 @@ CustomDisc（簡稱 C-Disc）是一款專為 Paper（Minecraft 1.21.x、26.x）�
   * 可設定強制下載，拒絕下載即踢出伺服器；內容沒變時玩家不需重新下載。
   * 新增音樂後分批推送給線上玩家，下載失敗會自動重試；資源包接近 Java 版約 250 MB 的上限時，後台會提醒。
   * 有安裝 [HttpHub](https://github.com/clre20/HttpHub) 時，改由 HttpHub 提供下載，和其他插件共用同一個端口，CustomDisc 不再另外開端口。
+  * 有安裝 [MCPackHub](https://github.com/clre20/MCPackHub) 時，Java 版與基岩版資源包都交給它和其他插件的材質包合併成一份再發送（`resource-pack.use-mcpackhub`）。
 * **號角與冷卻**：
   * 冷卻照原版：吹任何一支號角後，玩家身上所有山羊角（含原版）一起冷卻。
   * 自訂號角的冷卻可自訂，但不能低於音檔長度。
@@ -93,6 +94,7 @@ cd give disc my_song Steve 5
 | `prefix` | 所有訊息的開頭文字（其他文字都在 `messages.yml`） |
 | `update-checker.check-on-startup` | 啟動時是否檢查更新 |
 | `update-checker.notify-on-join` | 有新版時是否在管理員登入後提醒 |
+| `resource-pack.use-mcpackhub` | 有裝 MCPackHub 時是否交給它合併後發送（預設開啟） |
 | `resource-pack.use-httphub` | 有裝 HttpHub 時是否改由它提供下載（預設開啟） |
 | `resource-pack.host` / `port` | 內建 HTTP 伺服器綁定的位址與端口（沒有使用 HttpHub 時） |
 | `resource-pack.public-url` | 玩家下載資源包用的網址；`auto` = 使用玩家連線的位址 |
@@ -127,6 +129,7 @@ CustomDisc (C-Disc) is a custom music disc and goat horn plugin designed for Pap
   * Optionally required (players who decline are kicked); players don't re-download when the content hasn't changed.
   * After adding music, the pack is pushed to online players in batches and failed downloads are retried automatically; the console warns when the pack nears the Java client limit of about 250 MB.
   * When [HttpHub](https://github.com/clre20/HttpHub) is installed, the pack is served through HttpHub and shares its single port with other plugins; CustomDisc opens no port of its own.
+  * When [MCPackHub](https://github.com/clre20/MCPackHub) is installed, the Java and Bedrock packs are merged with other plugins' packs and sent as one (`resource-pack.use-mcpackhub`).
 * **Goat Horns & Cooldowns**:
   * Vanilla-style cooldown: after blowing any horn, every goat horn the player holds (including vanilla ones) goes on cooldown.
   * Custom horn cooldowns are configurable but never shorter than the sound file.
@@ -198,6 +201,7 @@ cd give disc my_song Steve 5
 | `prefix` | Prefix for all plugin messages (all other text is in `messages.yml`) |
 | `update-checker.check-on-startup` | Check for updates on startup |
 | `update-checker.notify-on-join` | Remind admins on join when a new version exists |
+| `resource-pack.use-mcpackhub` | Hand the packs to MCPackHub when it is installed (on by default) |
 | `resource-pack.use-httphub` | Serve the pack through HttpHub when it is installed (on by default) |
 | `resource-pack.host` / `port` | Address and port the built-in HTTP server binds to (when not using HttpHub) |
 | `resource-pack.public-url` | URL players download the resource pack from; `auto` = the player's connection address |

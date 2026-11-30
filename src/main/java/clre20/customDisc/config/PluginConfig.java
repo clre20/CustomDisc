@@ -110,6 +110,11 @@ public final class PluginConfig {
         return yaml.getBoolean("resource-pack.use-httphub", true);
     }
 
+    /** 有裝 MCPackHub 時是否交給它合併後發送。 */
+    public boolean useMcPackHub() {
+        return yaml.getBoolean("resource-pack.use-mcpackhub", true);
+    }
+
     public boolean packRequired() {
         return yaml.getBoolean("resource-pack.required", true);
     }

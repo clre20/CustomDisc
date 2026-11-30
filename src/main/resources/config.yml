@@ -20,6 +20,9 @@ update-checker:
 
 # Java 版資源包（插件自己打包，與 server.properties 的資源包分開）
 resource-pack:
+  # 有裝 MCPackHub 插件時，交給它和其他插件的資源包合併成一份再發送（基岩版也一樣）
+  # 這時下面的 use-httphub／host／port／public-url／required 都不使用，拒絕下載是否踢出依 server.properties 的 require-resource-pack
+  use-mcpackhub: true
   # 有裝 HttpHub 插件時，改由它提供下載（所有插件共用 HttpHub 的端口，下面的 host／port／public-url 不使用）
   use-httphub: true
   # 內建 HTTP 伺服器綁定的位址與端口（不要和其他插件用同一個端口，例如 PMonitor 預設用 52011）
