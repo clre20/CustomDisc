@@ -24,6 +24,8 @@ public final class CustomSound {
     private Integer comparator;
     private int cooldown;
     private int revision;
+    /** ItemSkin 外觀 id（例如 2d/cd.my_song）；null＝原版外觀。 */
+    private String skin;
 
     public CustomSound(SoundType type, String name) {
         this.type = type;
@@ -43,6 +45,7 @@ public final class CustomSound {
         c.comparator = comparator;
         c.cooldown = cooldown;
         c.revision = revision;
+        c.skin = skin;
         return c;
     }
 
@@ -63,6 +66,9 @@ public final class CustomSound {
 
     public SoundType type() { return type; }
     public String name() { return name; }
+
+    public String skin() { return skin; }
+    public void skin(String v) { skin = v == null || v.isBlank() ? null : v; }
 
     public String appearance() { return appearance; }
     public void appearance(String v) { appearance = v; }

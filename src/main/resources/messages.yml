@@ -242,7 +242,26 @@ gui:
       - "&7沿用外觀唱片的原版強度"
     back-lore:
       - "&7比較器設定在重啟伺服器後生效"
+  skin:
+    title: "自訂外觀（ItemSkin）"
+    option-name: "&f{name}"
+    option-lore:
+      - "&7外觀 id：&f{id}"
+    none-name: "&f原版外觀"
+    none-short: "原版"
+    none-lore:
+      - "&7不使用自訂外觀"
+    empty-name: "&7沒有可用的外觀"
+    empty-lore:
+      - "&7把 cd. 開頭的外觀放進"
+      - "&7plugins/ItemSkin/skins/2d（png）或 3d（資料夾）"
+      - "&7再 /itemskin reload"
   overview:
+    skin-name: "&f自訂外觀：&e{name}"
+    skin-lore:
+      - "&7由 ItemSkin 套用，Java 版與基岩版都看得到"
+      - ""
+      - "&e點擊選擇"
     title-create: "確認建立{type}：{name}"
     title-edit: "編輯{type}：{name}"
     appearance-name: "&f外觀：&e{name}"

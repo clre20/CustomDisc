@@ -27,8 +27,12 @@ CustomDisc（簡稱 C-Disc）是一款專為 Paper（Minecraft 1.21.x、26.x）�
   * 冷卻照原版：吹任何一支號角後，玩家身上所有山羊角（含原版）一起冷卻。
   * 自訂號角的冷卻可自訂，但不能低於音檔長度。
   * 26.4 起由原版處理，插件自動停用此功能。
+* **自訂外觀（搭配 [ItemSkin](https://github.com/clre20/ItemSkin)）**：
+  * 總覽頁的「自訂外觀」可以從 ItemSkin 裡檔名以 `cd.` 開頭的外觀挑一個，物品上記下外觀 id，由 ItemSkin 套用，Java 版與基岩版都看得到。
+  * 換外觀或改回原版外觀後，已發出的物品會自動更新。
 * **基岩版支援（Geyser）**：
   * 安裝 Geyser-Spigot 與 Floodgate 時，自動產生基岩版資源包並在基岩版玩家登入時送出，不需手動放進 Geyser 的 packs 資料夾。
+  * 基岩版玩家拿自訂外觀的唱片點唱片機時，用戶端會連送兩下（放進去又退出來），插件會忽略 350 毫秒內同一台唱片機的第二下。
 * **所有文字都可自訂**：
   * 聊天訊息、介面標題、按鈕、物品名稱與描述、後台訊息全部放在 `messages.yml`，支援變數替換。
   * `config.yml` 與 `messages.yml` 缺少的項目會在啟動與 `/cd reload` 時自動補上，保留原本的值與註解。
@@ -139,8 +143,12 @@ CustomDisc (C-Disc) is a custom music disc and goat horn plugin designed for Pap
   * Vanilla-style cooldown: after blowing any horn, every goat horn the player holds (including vanilla ones) goes on cooldown.
   * Custom horn cooldowns are configurable but never shorter than the sound file.
   * From 26.4 onward vanilla handles this and the plugin disables its own version.
+* **Custom Look (with [ItemSkin](https://github.com/clre20/ItemSkin))**:
+  * The overview page has a Custom Look option that picks an ItemSkin skin whose file name starts with `cd.`; the item stores the skin id and ItemSkin applies it on both Java and Bedrock.
+  * Items already handed out update automatically when the look is changed or removed.
 * **Bedrock Support (Geyser)**:
   * With Geyser-Spigot and Floodgate installed, a Bedrock resource pack is generated and sent to Bedrock players when they join; no need to copy it into Geyser's packs folder.
+  * Bedrock clients send a jukebox click twice when holding a disc with a custom look (insert, then eject); a second click on the same jukebox within 350 ms is ignored.
 * **Fully Customizable Text**:
   * Chat messages, GUI titles, buttons, item names and lore, and console messages all live in `messages.yml`, with placeholder support.
   * Missing entries in `config.yml` and `messages.yml` are added automatically on startup and `/cd reload`, keeping your values and comments.

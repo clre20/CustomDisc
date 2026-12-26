@@ -80,7 +80,8 @@ public final class CustomDisc extends JavaPlugin {
         updates = new UpdateChecker(getPluginMeta().getVersion());
         updateNotifier = new UpdateNotifier(this);
 
-        register(packs, refresher, jukebox, new HornListener(this), new MenuListener(this), chat, updateNotifier);
+        register(packs, refresher, jukebox, new HornListener(this), new MenuListener(this), chat, updateNotifier,
+                new clre20.customDisc.playback.BedrockClickGuard(this));
 
         PluginCommand command = getCommand("cdisc");
         if (command != null) {

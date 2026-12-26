@@ -86,6 +86,7 @@ public final class SoundStore {
         s.volume(y.getInt("volume", 100));
         s.range(y.getInt("range", type == SoundType.DISC ? 64 : 256));
         s.revision(y.getInt("revision", 1));
+        s.skin(y.getString("skin", null));
         if (type == SoundType.DISC) {
             s.loop(y.getBoolean("loop", false));
             Object comp = y.get("comparator");
@@ -150,6 +151,7 @@ public final class SoundStore {
         if (s.type() == SoundType.DISC) {
             y.set("comparator", s.comparator() == null ? "default" : s.comparator());
         }
+        y.set("skin", s.skin());
         y.set("revision", s.revision());
         return y;
     }

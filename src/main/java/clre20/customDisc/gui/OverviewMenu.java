@@ -106,6 +106,17 @@ final class OverviewMenu extends EditorMenu {
                     p -> editor().comparator(p));
         }
 
+        // 自訂外觀（ItemSkin）
+        if (SkinMenu.itemSkinInstalled()) {
+            ItemStack skinIcon = look.clone();
+            String skinName = d.skin() == null ? text("gui.skin.none-short") : SkinMenu.label(d.skin());
+            if (d.skin() != null) {
+                SkinMenu.preview(skinIcon, d.skin());
+            }
+            set(17, icon(skinIcon, text("gui.overview.skin-name", "name", skinName), lines("gui.overview.skin-lore")),
+                    p -> new SkinMenu(session).open(p));
+        }
+
         // 下排
         set(18, icon(Material.BARRIER, text("gui.overview.cancel-name"), lines("gui.overview.cancel-lore")),
                 Player::closeInventory);

@@ -33,11 +33,13 @@ public final class ItemFactory {
     private final CustomDisc plugin;
     private final NamespacedKey idKey;
     private final NamespacedKey sigKey;
+    private final NamespacedKey skinKey;
 
     public ItemFactory(CustomDisc plugin) {
         this.plugin = plugin;
         this.idKey = new NamespacedKey(plugin, "id");
         this.sigKey = new NamespacedKey(plugin, "sig");
+        this.skinKey = new NamespacedKey(plugin, "skin");
     }
 
     /** 物品上的 ID（disc:xxx / horn:xxx），不是自訂物品則回傳 null。 */
@@ -131,6 +133,12 @@ public final class ItemFactory {
         PersistentDataContainer pdc = meta.getPersistentDataContainer();
         pdc.set(idKey, PersistentDataType.STRING, s.id());
         pdc.set(sigKey, PersistentDataType.STRING, signature(s));
+        // 自訂外觀：ItemSkin 看到 customdisc:skin 後套用（沒裝 ItemSkin 時沒有作用）
+        if (s.skin() != null) {
+            pdc.set(skinKey, PersistentDataType.STRING, s.skin());
+        } else {
+            pdc.remove(skinKey);
+        }
         item.setItemMeta(meta);
     }
 
