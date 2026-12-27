@@ -59,10 +59,31 @@ public abstract class Menu implements InventoryHolder {
 
     public void open(Player player) {
         redraw();
+        clre20.customDisc.CustomDisc plugin = clre20.customDisc.CustomDisc.get();
+        boolean bedrock = plugin.bedrock() != null && plugin.bedrock().isBedrock(player);
+        if (bedrock && player.getOpenInventory().getTopInventory().getHolder() instanceof Menu) {
+            // 基岩版：直接從一個介面換到另一個時，Geyser 會先關掉舊視窗，用戶端回的「關閉」會把新開的介面也關掉，
+            // 建立／編輯就被當成取消。先自己關掉舊介面，過幾個 tick 再開新的。
+            session.navigating(true);
+            player.closeInventory();
+            plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
+                if (player.isOnline() && plugin.editor().session(player) == session) {
+                    openedAt = System.currentTimeMillis();
+                    player.openInventory(inventory);
+                }
+                session.navigating(false);
+            }, 8L);
+            return;
+        }
         session.navigating(true);
+        openedAt = System.currentTimeMillis();
         player.openInventory(inventory);
         session.navigating(false);
     }
+
+    /** 最後一次打開的時間（基岩版用來判斷是不是 Geyser 換視窗時多送的「關閉」）。 */
+    long openedAt;
+    int bedrockReopens;
 
     public void redraw() {
         inventory.clear();

@@ -60,6 +60,21 @@ public final class MenuListener implements Listener {
         if (menu.session.navigating()) {
             return;
         }
+        // 基岩版：剛打開就被關掉，是 Geyser 換視窗時用戶端多送的「關閉」，重新打開同一個介面（最多 3 次）
+        boolean bedrock = plugin.bedrock() != null && plugin.bedrock().isBedrock(player);
+        if (bedrock && System.currentTimeMillis() - menu.openedAt < 1500 && menu.bedrockReopens < 3) {
+            menu.bedrockReopens++;
+            menu.session.navigating(true);
+            Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                menu.session.navigating(false);
+                if (player.isOnline() && plugin.editor().session(player) == menu.session
+                        && !(player.getOpenInventory().getTopInventory().getHolder() instanceof Menu)) {
+                    menu.openedAt = System.currentTimeMillis();
+                    player.openInventory(menu.getInventory());
+                }
+            }, 8L);
+            return;
+        }
         // 等一個 tick 看看是不是換到下一個介面或在等聊天室輸入；都不是代表玩家自己關掉
         Bukkit.getScheduler().runTask(plugin, () -> plugin.editor().checkClosed(player, menu.session));
     }
