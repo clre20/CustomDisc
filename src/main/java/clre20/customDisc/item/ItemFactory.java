@@ -92,8 +92,8 @@ public final class ItemFactory {
         if (s == null) {
             return "x";
         }
-        // p2：1.3.1 起插件播放模式的號角不帶樂器，舊物品要更新
-        return s.revision() + ":" + (plugin.datapack().isNative(s) ? "n" : "p2");
+        // p2：1.3.1 起插件播放模式的號角不帶樂器；p3：1.5.2 起明確移除樂器元件。舊物品要更新
+        return s.revision() + ":" + (plugin.datapack().isNative(s) ? "n" : "p3");
     }
 
     private void apply(ItemStack item, CustomSound s) {
@@ -140,6 +140,22 @@ public final class ItemFactory {
             pdc.remove(skinKey);
         }
         item.setItemMeta(meta);
+        if (s.type() == SoundType.HORN && !nativeMode) {
+            removeInstrument(item);
+        }
+    }
+
+    /**
+     * 插件播放模式的號角明確移除樂器元件（!minecraft:instrument）。
+     * 1.21.5 起山羊角預設帶「沉思」樂器，只是不寫樂器的話 Geyser 會照預設替基岩版玩家播一次原版號角聲，
+     * 疊在插件送的自訂聲音上。舊版沒有這個 API 時略過（舊版山羊角沒有預設樂器）。
+     */
+    private static void removeInstrument(ItemStack item) {
+        try {
+            item.unsetData(io.papermc.paper.datacomponent.DataComponentTypes.INSTRUMENT);
+        } catch (Throwable ignored) {
+            // 舊版伺服器沒有資料元件 API
+        }
     }
 
     private static void hideExtraTooltip(ItemMeta meta) {

@@ -34,6 +34,7 @@ CustomDisc（簡稱 C-Disc）是一款專為 Paper（Minecraft 1.21.x、26.x）�
   * 安裝 Geyser-Spigot 與 Floodgate 時，自動產生基岩版資源包並在基岩版玩家登入時送出，不需手動放進 Geyser 的 packs 資料夾。
   * 基岩版玩家拿自訂外觀的唱片點唱片機時，用戶端會連送兩下（放進去又退出來），插件會忽略 350 毫秒內同一台唱片機的第二下。
   * 基岩版玩家在建立／編輯介面之間切換時，Geyser 換視窗會讓用戶端多送一次「關閉」，插件會先關掉舊介面再開新的，剛打開就被關掉時自動重開，不會被當成取消。
+  * 還沒重啟（插件播放模式）的自訂號角會明確移除樂器元件，基岩版玩家吹的時候只聽得到自訂聲音，不會再疊一聲原版「沉思」號角。
 * **所有文字都可自訂**：
   * 聊天訊息、介面標題、按鈕、物品名稱與描述、後台訊息全部放在 `messages.yml`，支援變數替換。
   * `config.yml` 與 `messages.yml` 缺少的項目會在啟動與 `/cd reload` 時自動補上，保留原本的值與註解。
@@ -151,6 +152,7 @@ CustomDisc (C-Disc) is a custom music disc and goat horn plugin designed for Pap
   * With Geyser-Spigot and Floodgate installed, a Bedrock resource pack is generated and sent to Bedrock players when they join; no need to copy it into Geyser's packs folder.
   * Bedrock clients send a jukebox click twice when holding a disc with a custom look (insert, then eject); a second click on the same jukebox within 350 ms is ignored.
   * When Bedrock players move between editor menus, Geyser's window swap makes the client send an extra close; the plugin closes the old menu first and reopens a menu that was closed right after opening, so the edit is not cancelled.
+  * Custom horns in plugin playback mode (not yet registered by a restart) explicitly remove the instrument component, so Bedrock players hear only the custom sound instead of an extra vanilla "Ponder" horn call.
 * **Fully Customizable Text**:
   * Chat messages, GUI titles, buttons, item names and lore, and console messages all live in `messages.yml`, with placeholder support.
   * Missing entries in `config.yml` and `messages.yml` are added automatically on startup and `/cd reload`, keeping your values and comments.
